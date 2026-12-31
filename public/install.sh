@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Usage: curl -fsSL https://hikari.itotsum.com/install.sh | bash
+# Usage: curl -fsSL https://hikari.itotsum.com | bash
 # Appends the hikari function to ~/.bashrc, once. Existing lines are never edited.
 set -eu
 
