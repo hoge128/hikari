@@ -1,8 +1,91 @@
 # hikari
 
+[日本語](#日本語)
+
+A `hikari` command that runs all the usual package updates on Ubuntu / Debian, plus the code for the site that distributes it: <https://hikari.itotsum.com>.
+
+## Install
+
+```bash
+curl -fsSL https://hikari.itotsum.com | bash
+source ~/.bashrc
+```
+
+Always use `https://`. To read the script before running it, open <https://hikari.itotsum.com> in a browser.
+
+## Usage
+
+```bash
+hikari
+```
+
+This runs the following commands in order:
+
+```bash
+sudo apt update
+sudo apt -y upgrade
+sudo apt -y dist-upgrade
+sudo apt -y autoremove
+sudo apt -y autoclean
+```
+
+> [!WARNING]
+> Everything runs without confirmation (`-y`). `dist-upgrade` and `autoremove` may remove packages.
+
+## What the installer does
+
+- Appends the `hikari` function to the end of `~/.bashrc`. Existing lines are never changed.
+- Does nothing if the same definition is already there, so it is safe to run repeatedly.
+- Exits without changing anything if `apt-get` is not available.
+- Never runs `sudo` or `apt` during installation.
+- If `hikari` itself has changed since the last install, the new definition is appended after the old one. The newer one takes effect.
+
+## Uninstall
+
+Delete this block from `~/.bashrc`, then open a new terminal:
+
+```bash
+# >>> hikari >>>
+...
+# <<< hikari <<<
+```
+
+## Project layout
+
+The site is served as Cloudflare Workers static assets. Only the contents of `public/` are published.
+
+| File | Purpose |
+|---|---|
+| `public/install.sh` | The installer |
+| `public/_redirects` | Serves `install.sh` at `/` |
+| `public/_headers` | Makes browsers display it as plain text |
+| `cloudflare.config.ts` | Defines the Worker name and custom domain |
+
+## Edit and deploy
+
+Requires the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/). Sign in once with `cf auth login`.
+
+```bash
+bash -n public/install.sh        # check syntax
+cf deploy ./public --dry-run     # validate without uploading
+cf deploy ./public               # publish
+```
+
+The DNS record and certificate for `hikari.itotsum.com` are created automatically on deploy.
+
+To take the site down, delete the Worker and its DNS record with the command below. Run `cf deploy ./public` to recreate it at any time.
+
+```bash
+cf workers delete hikari
+```
+
+---
+
+## 日本語
+
 Ubuntu / Debian のパッケージ更新をまとめて行う `hikari` コマンドと、その配布用サイト <https://hikari.itotsum.com> のコードです。
 
-## インストール
+### インストール
 
 ```bash
 curl -fsSL https://hikari.itotsum.com | bash
@@ -11,7 +94,7 @@ source ~/.bashrc
 
 必ず `https://` を付けてください。実行前に中身を確認したい場合は、<https://hikari.itotsum.com> をブラウザで開くとそのまま読めます。
 
-## 使い方
+### 使い方
 
 ```bash
 hikari
@@ -30,7 +113,7 @@ sudo apt -y autoclean
 > [!WARNING]
 > 確認なし（`-y`）で実行します。`dist-upgrade` と `autoremove` はパッケージを削除することがあります。
 
-## インストーラーの動作
+### インストーラーの動作
 
 - `~/.bashrc` の末尾に `hikari` 関数を追記します。既存の行は変更しません。
 - 同じ定義がすでにあれば何もしません。何度実行しても結果は同じです。
@@ -38,7 +121,7 @@ sudo apt -y autoclean
 - インストール時に `sudo` や `apt` は実行しません。
 - `hikari` の中身が変わった後に再実行すると、古い定義を残したまま新しい定義を末尾に追記します。有効になるのは新しい方です。
 
-## アンインストール
+### アンインストール
 
 `~/.bashrc` から次の範囲を削除し、ターミナルを開き直します。
 
@@ -48,7 +131,7 @@ sudo apt -y autoclean
 # <<< hikari <<<
 ```
 
-## 構成
+### 構成
 
 Cloudflare Workers の静的アセットとして配信しています。公開されるのは `public/` の中だけです。
 
@@ -59,7 +142,7 @@ Cloudflare Workers の静的アセットとして配信しています。公開�
 | `public/_headers` | ブラウザでもテキストとして表示させる |
 | `cloudflare.config.ts` | Worker 名と独自ドメインの定義 |
 
-## 変更と公開
+### 変更と公開
 
 [Cloudflare CLI（`cf`）](https://developers.cloudflare.com/cf/) が必要です。初回だけ `cf auth login` でログインします。
 
