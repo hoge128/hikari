@@ -7,10 +7,9 @@ main() {
     rc="$HOME/.bashrc"
     block='# >>> hikari >>>
 function hikari() {
-    sudo apt update
-    sudo apt -y upgrade
-    sudo apt -y dist-upgrade
-    sudo apt -y autoremove
+    sudo apt update &&
+    sudo apt -y upgrade &&
+    sudo apt autoremove &&
     sudo apt -y autoclean
 }
 # <<< hikari <<<'

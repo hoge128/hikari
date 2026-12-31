@@ -19,18 +19,18 @@ Always use `https://`. To read the script before running it, open <https://hikar
 hikari
 ```
 
-This runs the following commands in order:
+This runs the following commands in order and stops if one fails:
 
 ```bash
-sudo apt update
-sudo apt -y upgrade
-sudo apt -y dist-upgrade
-sudo apt -y autoremove
+sudo apt update &&
+sudo apt -y upgrade &&
+sudo apt autoremove &&
 sudo apt -y autoclean
 ```
 
-> [!WARNING]
-> Everything runs without confirmation (`-y`). `dist-upgrade` and `autoremove` may remove packages.
+`upgrade` never removes installed packages. Only `autoremove` removes packages, and it asks for confirmation first.
+
+Packages that cannot be upgraded without removing something are left as they are. To upgrade those too, run `sudo apt full-upgrade` and check what it will remove.
 
 ## What the installer does
 
@@ -100,18 +100,18 @@ source ~/.bashrc
 hikari
 ```
 
-次のコマンドを順に実行します。
+次のコマンドを順に実行し、失敗したらそこで止まります。
 
 ```bash
-sudo apt update
-sudo apt -y upgrade
-sudo apt -y dist-upgrade
-sudo apt -y autoremove
+sudo apt update &&
+sudo apt -y upgrade &&
+sudo apt autoremove &&
 sudo apt -y autoclean
 ```
 
-> [!WARNING]
-> 確認なし（`-y`）で実行します。`dist-upgrade` と `autoremove` はパッケージを削除することがあります。
+`upgrade` は既存のパッケージを削除しません。削除するのは `autoremove` だけで、その前に確認が出ます。
+
+削除を伴わないと更新できないパッケージは、そのまま残ります。それも更新したい場合は、`sudo apt full-upgrade` を実行し、何が削除されるかを確認してください。
 
 ### インストーラーの動作
 
